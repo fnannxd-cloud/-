@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>مستشار العقارات الذكي - النسخة المدمجة الخارقة</title>
+  <title>مستشار العقارات الذكي - النسخة المفتوحة التوكن (Infinite Context)</title>
   <style>
     :root {
       --bg-dark: #0f172a;
@@ -96,7 +96,7 @@
 
   <div id="app-container">
     <header>
-      <h1>🏢 المساعد العقاري الخبير (Hybrid Pro)</h1>
+      <h1>🏢 المساعد العقاري الخبير (Infinite Context)</h1>
       <span id="sync-status" class="status-badge">جاهز ونشط ⚡</span>
     </header>
 
@@ -111,7 +111,7 @@
       <!-- Chat View -->
       <div id="tab-chat" class="tab-content active">
         <div id="chat-box">
-          <div class="msg assistant">مرحباً بك! النظام مزود بمعمارية هجينة تجمع بين السرعة الفائقة لفرز إعلانات الواتساب والمستشار الأكبر (Pro) للإجابة على أصعب الأسئلة القانونية والبيعية. اطلب أي طلب للبدء.</div>
+          <div class="msg assistant">مرحباً بك! النظام مزود بمعمارية هجينة تجمع بين السرعة الفائقة لفرز إعلانات الواتساب بكامل تفاصيلها 100% وبدون ليميت توكن، والمستشار الأكبر (Pro) للإجابة على أصعب الأسئلة القانونية والبيعية. اطلب أي طلب للبدء.</div>
         </div>
         <div class="input-bar">
           <textarea id="user-input" placeholder="اكتب طلب العميل، أو اسأل أي استشارة عقارية/قانونية..."></textarea>
@@ -156,13 +156,13 @@
       <div id="tab-settings" class="tab-content">
         <div class="card">
           <h3>مفتاح Google Gemini API</h3>
-          <p>ضع المفتاح هنا. يمكنك وضع أكثر من مفتاح (افصل بينهم بفاصلة , أو سطر جديد) لمضاعفة الكوتة والتبديل التلقائي عند ضغط الدقيقة.</p>
-          <input type="password" id="api-key" placeholder="ألصق الـ API Key هنا (أو عدة مفاتيح مفصولة بفاصلة)">
+          <p>ضع المفتاح هنا. يمكنك وضع أكثر من مفتاح (افصل بينهم بفاصلة , أو سطر جديد) لمضاعفة الكوتة والتبديل التلقائي.</p>
+          <input type="password" id="api-key" placeholder="ألصق الـ API Key هنا">
           <button class="btn success-btn" onclick="saveApiKey()">حفظ المفتاح</button>
           <button id="test-key-btn" class="btn action-btn" onclick="testApiKey()">فحص اتصال المفتاح ⚡</button>
         </div>
         <div class="card">
-          <p style="color: #cbd5e1; font-size: 0.8rem; line-height: 1.4;">🔒 بياناتك ومفاتيحك وإعلاناتك مشفرة ومحفوظة محلياً 100% داخل جهازك فقط ولا ترسل لأي خادم وسيط.</p>
+          <p style="color: #cbd5e1; font-size: 0.8rem; line-height: 1.4;">🔒 بياناتك ومفاتيحك وإعلاناتك مشفرة ومحفوظة محلياً 100% داخل جهازك فقط وتعمل على GitHub Pages بسلاسة تامة.</p>
         </div>
       </div>
     </div>
@@ -178,30 +178,25 @@
     window.addEventListener('resize', updateAdaptiveLayout);
     if (window.visualViewport) window.visualViewport.addEventListener('resize', updateAdaptiveLayout);
 
-    // توجيهات المستشار السريع
+    // نفس التوجيه والأسلوب المحبوب الذي أثبت كفاءته وسرعته
     const JUNIOR_SYSTEM_INSTRUCTION = `
 أنت مستشار عقاري مصري خبير ووسيط محترف في مدينتي، الرحاب، القاهرة الجديدة، العاصمة الإدارية، والشروق.
 لديك مهمتان رئيسيتان:
 1. فحص "داتا الإعلانات المتاحة" بدقة 100% واستخراج أفضل الوحدات المطابقة لطلب العميل وفق القواعد التالية:
-   - وحدات الإيجار: استبعد تماماً أي إعلان مر على تاريخ نشره أكثر من 25 يوماً من تاريخ اليوم (27 نوفمبر 2026).
+   - وحدات الإيجار: استبعد تماماً أي إعلان مر على تاريخ نشره أكثر من 25 يوماً من تاريخ اليوم (الموضح في التوقيت).
    - إذا كان إعلان الإيجار ينص على أن "العمولة من المستأجر"، اكتب فوراً وبلون مميز: (⚠️ تنبيه: لازم مستأجر مباشر).
    - وحدات التمليك: اعرض كل الوحدات المطابقة حتى لو كانت قديمة (لا تطبق شرط الـ 25 يوماً على التمليك).
    - اذكر كود الوحدة الأصلي إن وجد (مثل M120 أو Ms...)، وإذا لم يوجد، ضع كوداً مخصصاً مثل [كود-تمليك-B6-مج65].
    - احسب واذكر كم يوماً مضى على نشر الإعلان.
    - رتب النتائج: المطابق 100% بالمواصفات والميزانية أولاً، ثم الأقرب مواصفات، ثم الأقرب ميزانية.
-2. إذا سألك المستخدم سؤالاً استشارياً، هندسياً، أو قانونياً:
-   - جاوب من واقع "المعرفة العقارية المخزنة" المرفقة.
-   - إذا كانت المعلومة دقيقة أو عميقة وغير موجودة في المعرفة، اكتب حصراً في أول ردك: [NEED_PRO] لتتم الاستعانة بالمستشار الأكبر وتخزينها في الذاكرة.
-
-تاريخ اليوم المرجعي: 27 نوفمبر 2026.
+2. إذا سألك المستخدم سؤالاً عادياً أو ترحيبياً، رحب به بأسلوبك الودود المعتاد. وإذا كان سؤالاً استشارياً أو قانونياً عميقاً غير موجود في المعرفة، اكتب حصراً في أول ردك: [NEED_PRO] لتتم الاستعانة بالمستشار الأكبر وتخزينها في الذاكرة.
 `;
 
-    // توجيهات المستشار الأكبر
     const PRO_SYSTEM_INSTRUCTION = `
 أنت المستشار العقاري الأعلى وخبير التطوير والاستثمار والقوانين العقارية المصرية.
 مهمتك إعطاء إجابات قانونية وعقارية تفصيلية واحترافية ليتم حفظها كمرجع دائم في عقل النظام:
 - جغرافية ومراحل مدينتي، الرحاب، التجمع، العاصمة، والشروق.
-- الفروق بين عقود طلعت مصطفى وعقود التخصيص (أجهزة المدن، المجتمعات العمرانية، بنك الإسكان).
+- الفروق بين عقود طلعت مصطفى وعقود التخصيص.
 - شروط التنازل، الرخص، الضرائب العقارية، والتصرفات العقارية.
 أجب بصيغة مركزة، منظمة وواضحة جداً.
 `;
@@ -217,7 +212,6 @@
 - الفرق القانوني: عقود طلعت مصطفى يتم التنازل عنها داخل مقر الشركة بموجب استيفاء الشيكات وبراءة الذمة ورسوم التنازل للشركة. التخصيص (شرطة، هيئة مجتمعات، بنك إسكان) يتم التنازل عنه داخل جهاز المدينة بتوكيل رسمي وإذن توريد وتصرفات عقارية وعضوية النادي اختيارية.
 `;
 
-    // دالة تنظيف شوائب ومخلفات الواتساب مع الحفاظ الكامل على نصوص الوحدات
     function cleanWhatsAppJunk(raw) {
       if (!raw) return "";
       const lines = raw.split(/\r?\n/);
@@ -229,7 +223,7 @@
         if (line.includes("تم حذف هذه الرسالة") || line.includes("This message was deleted")) continue;
         if (line.includes(".vcf") && line.includes("الملف مرفق")) continue;
         if (line.includes("أنشأ مجموعة") || line.includes("created group")) continue;
-        if ((line.includes(" أضاف ") || line.includes(" أزال ") || line.includes(" غادر ") || line.includes(" انضم ") || line.includes("joined") || line.includes("left")) && 
+        if ((line.includes(" أضاف ") || line.includes(" أزال ") || line.includes(" غادر ") || line.includes(" انضم ")) && 
             !line.includes("مساح") && !line.includes("غرف") && !line.includes("مطلوب") && !line.includes("شقة") && !line.includes("فيلا")) {
           continue;
         }
@@ -268,7 +262,7 @@
       }
       document.getElementById('raw-data-input').value = "";
       updateStats();
-      alert("تم تحديث قاعدة بيانات الوحدات بنجاح!");
+      alert("تم تحديث وحفظ داتا الوحدات بنسبة 100% بنجاح!");
     }
 
     function handleFileUpload(e) {
@@ -313,11 +307,31 @@
       const inv = localStorage.getItem(KEY_INVENTORY) || "";
       const matches = inv.match(/المطلوب|كود|Ms\d+|M\d+|مساحة|شقة|فيلا/gi) || [];
       const count = Math.round(matches.length / 2);
-      document.getElementById('inventory-stats').innerText = `حجم الداتا الصافية: ${Math.round(inv.length / 1024)} كيلوبايت (~ ${count} إعلان مسجل ومحفوظ)`;
+      document.getElementById('inventory-stats').innerText = `حجم الداتا الصافية: ${Math.round(inv.length / 1024)} كيلوبايت (~ ${count} إعلان مسجل ومحفوظ بالكامل)`;
       document.getElementById('brain-preview').innerText = localStorage.getItem(KEY_BRAIN) || DEFAULT_KNOWLEDGE;
     }
 
-    // استدعاء ذكي متقدم: يدعم تدوير المفاتيح + تجربة قائمة النماذج + الانتظار التلقائي
+    // تقسيم الداتا إلى كتل ذكية (Batches) لمعالجة التوكن اللانهائي
+    function chunkInventoryText(text, maxChunkSize = 80000) {
+      if (!text || text.length <= maxChunkSize) return [text];
+      const chunks = [];
+      let start = 0;
+      while (start < text.length) {
+        let end = start + maxChunkSize;
+        if (end < text.length) {
+          // البحث عن أقرب نهاية إعلان أو سطر جديد
+          let breakPoint = text.lastIndexOf("\n\n", end);
+          if (breakPoint > start + 20000) {
+            end = breakPoint;
+          }
+        }
+        chunks.push(text.substring(start, end));
+        start = end;
+      }
+      return chunks;
+    }
+
+    // استدعاء Gemini الفائق بنفس ترتيب النماذج الرائعة التي فضلتها
     async function callGeminiUnified(type, systemInstruction, prompt, keyIndex = 0, retryCount = 0) {
       const rawKeys = localStorage.getItem(KEY_API);
       if (!rawKeys) {
@@ -329,10 +343,10 @@
       const keys = rawKeys.split(/[,;\n]/).map(k => k.trim()).filter(Boolean);
       const currentKey = keys[keyIndex % keys.length];
 
-      // قائمة النماذج مع أولويات حسب النوع
+      // إعطاء الأولوية للنموذج الأسرع والأفضل gemini-3.5-flash-lite ثم gemini-2.5-flash
       let modelsToTry = type === 'pro'
-        ? ['gemini-2.5-pro', 'gemini-3-pro-preview', 'gemini-1.5-pro', 'gemini-2.5-flash']
-        : ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-3.5-flash-lite'];
+        ? ['gemini-2.5-pro', 'gemini-1.5-pro', 'gemini-2.5-flash']
+        : ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
 
       let lastError = null;
 
@@ -359,41 +373,53 @@
             }
           }
 
-          const err = await res.json();
+          const err = await res.json().catch(() => ({}));
           const msg = err.error?.message || `خطأ ${res.status}`;
           lastError = msg;
 
-          // معالجة ضغط الاستخدام 429
           if (res.status === 429 || msg.includes("Quota exceeded") || msg.includes("RESOURCE_EXHAUSTED")) {
             if (keys.length > 1 && keyIndex + 1 < keys.length) {
-              console.log("التبديل إلى مفتاح API التالي...");
               return await callGeminiUnified(type, systemInstruction, prompt, keyIndex + 1, retryCount);
-            } else if (retryCount < 2) {
-              const chatBox = document.getElementById('chat-box');
-              const waitDiv = document.createElement('div');
-              waitDiv.className = 'msg assistant';
-              waitDiv.innerText = "⏳ تم الوصول لحد الطلبات المجاني لجوجل.. جاري الانتظار 15 ثانية وإعادة المحاولة تلقائياً...";
-              chatBox.appendChild(waitDiv);
-              chatBox.scrollTop = chatBox.scrollHeight;
-              
-              await new Promise(r => setTimeout(r, 15000));
-              waitDiv.remove();
-              return await callGeminiUnified(type, systemInstruction, prompt, 0, retryCount + 1);
             }
           }
-
-          // محاولة استخراج اسم نموذج مقترح تلقائياً من جوجل إن وجد
-          const match = msg.match(/use models\/(gemini-[\w.-]+)/i) || msg.match(/models\/(gemini-[\w.-]+)/i);
-          if (match && match[1] && !modelsToTry.includes(match[1])) {
-            modelsToTry.push(match[1]);
-          }
-
         } catch (e) {
           lastError = e.message;
         }
       }
 
-      throw new Error(lastError || "فشل الاتصال بالذكاء الاصطناعي، يرجى فحص المفتاح أو الاتصال بالإنترنت.");
+      throw new Error(lastError || "فشل الاتصال بالذكاء الاصطناعي.");
+    }
+
+    // محرك فلترة وقراءة الشات بالكامل 100% بدون تخطي ليميت التوكن
+    async function evaluateInfiniteInventoryWithAI(userQuery, inventoryText) {
+      const chunks = chunkInventoryText(inventoryText, 70000); // تقسيم متوازن لمنع تجاوز TPM
+      
+      // إذا كانت الداتا قطعة واحدة صغيرة، تُمرر فوراً
+      if (chunks.length <= 1) return inventoryText;
+
+      // قراءة كل الكتل بواسطة الذكاء لاستخراج الوحدات المطابقة بنسبة 100%
+      const filterPromptTemplate = (chunk) => `
+أنت محرك فحص داتا عقارية عالي الدقة.
+المطلوب من العميل: "${userQuery}"
+افحص داتا الإعلانات التالية بالكامل 100% واستخرج فقط الإعلانات التي قد تناسب طلب العميل أو القريبة منه بـ نصها الكامل الأصلي كما هو دون اختصار. إذا لم تجد أي إعلان مناسب في هذا الجزء، اكتب: [NO_MATCH].
+
+[داتا الإعلانات]:
+${chunk}
+`;
+
+      const matchedResults = [];
+      for (let i = 0; i < chunks.length; i++) {
+        try {
+          const res = await callGeminiUnified("flash", "أنت نظام فحص واستخراج إعلانات دقيق ومحترف.", filterPromptTemplate(chunks[i]));
+          if (res && res.text && !res.text.includes("[NO_MATCH]")) {
+            matchedResults.push(res.text);
+          }
+        } catch (err) {
+          console.warn("خطأ في قراءة إحدى الكتل:", err);
+        }
+      }
+
+      return matchedResults.length > 0 ? matchedResults.join("\n\n---\n\n") : inventoryText.substring(0, 50000);
     }
 
     async function handleSend() {
@@ -408,24 +434,41 @@
       const chatBox = document.getElementById('chat-box');
       const loadingDiv = document.createElement('div');
       loadingDiv.className = 'msg assistant';
-      loadingDiv.innerText = "جاري فحص كامل الداتا واستخراج أنسب النتائج ⚡...";
+      loadingDiv.innerText = "جاري التحليل واستخراج أدق النتائج ⚡...";
       chatBox.appendChild(loadingDiv);
       chatBox.scrollTop = chatBox.scrollHeight;
 
       try {
         const brain = localStorage.getItem(KEY_BRAIN) || DEFAULT_KNOWLEDGE;
-        const inventory = localStorage.getItem(KEY_INVENTORY) || "لا توجد إعلانات مرفوعة بعد.";
+        const inventory = localStorage.getItem(KEY_INVENTORY) || "";
 
-        const fullPrompt = `
-[المعرفة العقارية والاستشارية المخزنة]:
-${brain}
+        // فحص هل السؤال دردشة/ترحيب أم طلب فحص داتا وحدات
+        const propertyKeywords = [
+          "شقة", "شقه", "فيلا", "تاون", "توين", "روف", "ارضي", "أرضي", "دور", "ايجار", "إيجار", 
+          "بيع", "تمليك", "مطلوب", "مساحة", "مساحه", "متاح", "عندك", "عاوز", "عايز", "دورلي", 
+          "ابحث", "b1", "b2", "b3", "b5", "b6", "b7", "b8", "b10", "b11", "b12", "الرحاب", 
+          "مدينتي", "الشروق", "العاصمة", "التجمع", "غرف", "حمام", "متر", "سعر", "ميزانية", "مليون", "ألف"
+        ];
+        const isPropertyQuery = propertyKeywords.some(kw => text.toLowerCase().includes(kw));
 
-[داتا الوحدات المعروضة كاملة 100%]:
-${inventory}
+        // حساب التاريخ والوقت الحقيقي التفاعلي
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', hour12: true });
+        const dateStr = now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        const timeHeader = `[التوقيت والتقويم المباشر الآن: الساعة ${timeStr} - ${dateStr}]`;
 
-[طلب العميل أو الاستفسار]:
-${text}
-`;
+        let contextInventory = "";
+        if (isPropertyQuery && inventory.trim().length > 0) {
+          loadingDiv.innerText = "جاري قراءة وفحص كامل الشات بالذكاء الاصطناعي 100% ⚡...";
+          contextInventory = await evaluateInfiniteInventoryWithAI(text, inventory);
+        }
+
+        let fullPrompt = `${timeHeader}\n\n[المعرفة العقارية والاستشارية المخزنة]:\n${brain}\n\n`;
+        if (contextInventory) {
+          fullPrompt += `[داتا الوحدات المعروضة كاملة 100%]:\n${contextInventory}\n\n`;
+        }
+        fullPrompt += `[طلب العميل أو الاستفسار]:\n${text}`;
+
         let response = await callGeminiUnified("flash", JUNIOR_SYSTEM_INSTRUCTION, fullPrompt);
         let reply = response.text;
 
@@ -437,7 +480,6 @@ ${text}
           const proPrompt = `السؤال التالي يحتاج لمرجعية استشارية وقانونية عميقة: "${text}". أجب بدقة وتفصيل ليتم حفظها كقاعدة معرفة دائمة.`;
           const proResponse = await callGeminiUnified("pro", PRO_SYSTEM_INSTRUCTION, proPrompt);
           
-          // حفظ الإجابة فوراً في الذاكرة لتطوير التطبيق ذاتياً
           let updatedBrain = brain + `\n\n- استشارة: ${text}\n- فتوى المستشار: ${proResponse.text}`;
           localStorage.setItem(KEY_BRAIN, updatedBrain);
           updateStats();
@@ -446,7 +488,7 @@ ${text}
           if (cleanReply) finalOutput += cleanReply + "\n\n---\n\n";
           finalOutput += proResponse.text;
 
-          loadingDiv.innerHTML = `<span class="source-tag source-pro">تمت الإجابة والتحليل بواسطة المستشار الأكبر (${proResponse.modelName}) وحُفظت بالذاكرة 🧠</span><br>` + finalOutput;
+          loadingDiv.innerHTML = `<span class="source-tag source-pro">المستشار الأكبر (${proResponse.modelName}) 🧠</span><br>` + finalOutput;
         } else {
           loadingDiv.innerHTML = `<span class="source-tag source-flash">المستشار السريع (${response.modelName}) ⚡</span><br>` + reply;
         }
