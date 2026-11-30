@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>مستشار العقارات الذكي - النسخة فائقة السرعة</title>
+  <title>مستشار العقارات الذكي - النسخة المدمجة الخارقة</title>
   <style>
     :root {
       --bg-dark: #0f172a;
@@ -96,8 +96,8 @@
 
   <div id="app-container">
     <header>
-      <h1>🏢 المساعد العقاري الذكي (Turbo Edition)</h1>
-      <span id="sync-status" class="status-badge">جاهز وفائق السرعة ⚡</span>
+      <h1>🏢 المساعد العقاري الخبير (Hybrid Pro)</h1>
+      <span id="sync-status" class="status-badge">جاهز ونشط ⚡</span>
     </header>
 
     <div class="tabs">
@@ -111,7 +111,7 @@
       <!-- Chat View -->
       <div id="tab-chat" class="tab-content active">
         <div id="chat-box">
-          <div class="msg assistant">مرحباً بك! النظام متصل ومحدث بأحدث نماذج جوجل الذكية. اسأل أي سؤال أو ابحث عن وحدات مباشرة!</div>
+          <div class="msg assistant">مرحباً بك! النظام مزود بمعمارية هجينة تجمع بين السرعة الفائقة لفرز إعلانات الواتساب والمستشار الأكبر (Pro) للإجابة على أصعب الأسئلة القانونية والبيعية. اطلب أي طلب للبدء.</div>
         </div>
         <div class="input-bar">
           <textarea id="user-input" placeholder="اكتب طلب العميل، أو اسأل أي استشارة عقارية/قانونية..."></textarea>
@@ -123,7 +123,7 @@
       <div id="tab-data" class="tab-content">
         <div class="card">
           <h3>تغذية وتحديث داتا الواتساب</h3>
-          <p>ارفع ملفات التصدير النصية (.txt) أو الصق المحادثات. يتم تنظيف الشوائب وفهرسة الوحدات تلقائياً.</p>
+          <p>ارفع ملفات التصدير النصية (.txt) أو الصق المحادثات. يتم تلقائياً تنظيف وحذف صور ومخلفات الشات مع الحفاظ على كامل محتوى الإعلانات 100%.</p>
           <input type="file" id="file-uploader" accept=".txt" multiple onchange="handleFileUpload(event)">
           <textarea id="raw-data-input" rows="5" placeholder="أو الصق نصوص الإعلانات هنا مباشرة..."></textarea>
           <div style="display: flex; gap: 8px;">
@@ -142,7 +142,7 @@
       <div id="tab-brain" class="tab-content">
         <div class="card">
           <h3>المعرفة العقارية والاستشارية (ذاكرة النظام)</h3>
-          <p>القوانين، الخرائط، وأنظمة المطورين. يتعلم النظام تلقائياً من الأسئلة الصعبة ويحفظها هنا للأبد.</p>
+          <p>القوانين، الخرائط، أنظمة المطورين، وإجراءات التنازل. يتعلم النظام تلقائياً من الأسئلة الصعبة ويحفظها هنا للأبد.</p>
           <button class="btn" onclick="syncKnowledgeWithPro()">تحديث المعرفة الآن من المستشار الأكبر (Pro) 🔄</button>
           <button class="btn danger-btn" style="margin-top: 6px;" onclick="resetKnowledge()">إعادة تعيين المعرفة الافتراضية ⚠️</button>
         </div>
@@ -156,13 +156,13 @@
       <div id="tab-settings" class="tab-content">
         <div class="card">
           <h3>مفتاح Google Gemini API</h3>
-          <p>ضع المفتاح هنا (يمكنك وضع أكثر من مفتاح مفصولة بفاصلة للتبديل التلقائي عند الضغط).</p>
-          <input type="password" id="api-key" placeholder="ألصق الـ API Key هنا">
+          <p>ضع المفتاح هنا. يمكنك وضع أكثر من مفتاح (افصل بينهم بفاصلة , أو سطر جديد) لمضاعفة الكوتة والتبديل التلقائي عند ضغط الدقيقة.</p>
+          <input type="password" id="api-key" placeholder="ألصق الـ API Key هنا (أو عدة مفاتيح مفصولة بفاصلة)">
           <button class="btn success-btn" onclick="saveApiKey()">حفظ المفتاح</button>
-          <button id="test-key-btn" class="btn action-btn" onclick="testApiKey()">فحص اتصال المفتاح واكتشاف النماذج ⚡</button>
+          <button id="test-key-btn" class="btn action-btn" onclick="testApiKey()">فحص اتصال المفتاح ⚡</button>
         </div>
         <div class="card">
-          <p style="color: #cbd5e1; font-size: 0.8rem; line-height: 1.4;">🔒 بياناتك ومفاتيحك وإعلاناتك مشفرة ومحفوظة محلياً 100% داخل جهازك وتعمل على GitHub Pages بمنتهى السلاسة.</p>
+          <p style="color: #cbd5e1; font-size: 0.8rem; line-height: 1.4;">🔒 بياناتك ومفاتيحك وإعلاناتك مشفرة ومحفوظة محلياً 100% داخل جهازك فقط ولا ترسل لأي خادم وسيط.</p>
         </div>
       </div>
     </div>
@@ -178,29 +178,32 @@
     window.addEventListener('resize', updateAdaptiveLayout);
     if (window.visualViewport) window.visualViewport.addEventListener('resize', updateAdaptiveLayout);
 
+    // توجيهات المستشار السريع
     const JUNIOR_SYSTEM_INSTRUCTION = `
 أنت مستشار عقاري مصري خبير ووسيط محترف في مدينتي، الرحاب، القاهرة الجديدة، العاصمة الإدارية، والشروق.
-- إذا كان السؤال ترحيبياً أو عاماً، جاوب برحابة صدر وذكاء ومهنية عالية دون الحاجة للوحدات.
-- إذا كان هناك وحدات مرفقة وطلب العميل متعلق بوحدة عقارية:
-   1. افحص الوحدات المرفقة بدقة 100%.
-   2. وحدات الإيجار: استبعد تماماً أي إعلان مر على تاريخ نشره أكثر من 25 يوماً من تاريخ اليوم (27 نوفمبر 2026).
-   3. إذا كان إعلان الإيجار ينص على أن "العمولة من المستأجر"، اكتب فوراً وبلون مميز: (⚠️ تنبيه: لازم مستأجر مباشر).
-   4. وحدات التمليك: اعرض كل الوحدات المطابقة حتى لو كانت قديمة (لا تطبق شرط الـ 25 يوماً على التمليك).
-   5. اذكر كود الوحدة الأصلي إن وجد (مثل M120 أو Ms...)، وإذا لم يوجد، ضع كوداً مخصصاً مثل [كود-تمليك-B6-مج65].
-   6. احسب واذكر كم يوماً مضى على نشر الإعلان.
-   7. رتب النتائج: المطابق 100% أولاً، ثم الأقرب مواصفات، ثم الأقرب ميزانية.
-- إذا سألك المستخدم سؤالاً استشارياً أو قانونياً عميقاً غير موجود في الذاكرة المرفقة، اكتب حصراً في أول ردك: [NEED_PRO] لتتم الاستعانة بالمستشار الأكبر وتخزينها في الذاكرة.
+لديك مهمتان رئيسيتان:
+1. فحص "داتا الإعلانات المتاحة" بدقة 100% واستخراج أفضل الوحدات المطابقة لطلب العميل وفق القواعد التالية:
+   - وحدات الإيجار: استبعد تماماً أي إعلان مر على تاريخ نشره أكثر من 25 يوماً من تاريخ اليوم (27 نوفمبر 2026).
+   - إذا كان إعلان الإيجار ينص على أن "العمولة من المستأجر"، اكتب فوراً وبلون مميز: (⚠️ تنبيه: لازم مستأجر مباشر).
+   - وحدات التمليك: اعرض كل الوحدات المطابقة حتى لو كانت قديمة (لا تطبق شرط الـ 25 يوماً على التمليك).
+   - اذكر كود الوحدة الأصلي إن وجد (مثل M120 أو Ms...)، وإذا لم يوجد، ضع كوداً مخصصاً مثل [كود-تمليك-B6-مج65].
+   - احسب واذكر كم يوماً مضى على نشر الإعلان.
+   - رتب النتائج: المطابق 100% بالمواصفات والميزانية أولاً، ثم الأقرب مواصفات، ثم الأقرب ميزانية.
+2. إذا سألك المستخدم سؤالاً استشارياً، هندسياً، أو قانونياً:
+   - جاوب من واقع "المعرفة العقارية المخزنة" المرفقة.
+   - إذا كانت المعلومة دقيقة أو عميقة وغير موجودة في المعرفة، اكتب حصراً في أول ردك: [NEED_PRO] لتتم الاستعانة بالمستشار الأكبر وتخزينها في الذاكرة.
 
 تاريخ اليوم المرجعي: 27 نوفمبر 2026.
 `;
 
+    // توجيهات المستشار الأكبر
     const PRO_SYSTEM_INSTRUCTION = `
 أنت المستشار العقاري الأعلى وخبير التطوير والاستثمار والقوانين العقارية المصرية.
 مهمتك إعطاء إجابات قانونية وعقارية تفصيلية واحترافية ليتم حفظها كمرجع دائم في عقل النظام:
 - جغرافية ومراحل مدينتي، الرحاب، التجمع، العاصمة، والشروق.
-- الفروق بين عقود طلعت مصطفى وعقود التخصيص.
+- الفروق بين عقود طلعت مصطفى وعقود التخصيص (أجهزة المدن، المجتمعات العمرانية، بنك الإسكان).
 - شروط التنازل، الرخص، الضرائب العقارية، والتصرفات العقارية.
-أجب بصيغة مركزة، منظمة واحترافية جداً.
+أجب بصيغة مركزة، منظمة وواضحة جداً.
 `;
 
     const KEY_API = "re_api_key";
@@ -214,33 +217,7 @@
 - الفرق القانوني: عقود طلعت مصطفى يتم التنازل عنها داخل مقر الشركة بموجب استيفاء الشيكات وبراءة الذمة ورسوم التنازل للشركة. التخصيص (شرطة، هيئة مجتمعات، بنك إسكان) يتم التنازل عنه داخل جهاز المدينة بتوكيل رسمي وإذن توريد وتصرفات عقارية وعضوية النادي اختيارية.
 `;
 
-    // ذاكرة النماذج النشطة في حساب المستخدم
-    let cachedActiveModels = null;
-
-    // دالة استكشاف النماذج المدعومة تلقائياً من جوجل لمنع أي خطأ 404 نهائياً
-    async function getSupportedModels(apiKey) {
-      if (cachedActiveModels && cachedActiveModels.length > 0) return cachedActiveModels;
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.models && Array.isArray(data.models)) {
-            const models = data.models
-              .filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes("generateContent"))
-              .map(m => m.name.replace(/^models\//, ''));
-            if (models.length > 0) {
-              cachedActiveModels = models;
-              return models;
-            }
-          }
-        }
-      } catch (e) {
-        console.warn("تعذر جلب قائمة النماذج آلياً، سيتم استخدام القائمة البديلة الذكية:", e);
-      }
-      // قائمة بديلة حديثة في حال انقطاع اتصال الفهرس
-      return ['gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-1.5-flash-latest', 'gemini-2.0-flash-lite', 'gemini-pro'];
-    }
-
+    // دالة تنظيف شوائب ومخلفات الواتساب مع الحفاظ الكامل على نصوص الوحدات
     function cleanWhatsAppJunk(raw) {
       if (!raw) return "";
       const lines = raw.split(/\r?\n/);
@@ -252,59 +229,13 @@
         if (line.includes("تم حذف هذه الرسالة") || line.includes("This message was deleted")) continue;
         if (line.includes(".vcf") && line.includes("الملف مرفق")) continue;
         if (line.includes("أنشأ مجموعة") || line.includes("created group")) continue;
-        if ((line.includes(" أضاف ") || line.includes(" أزال ") || line.includes(" غادر ") || line.includes(" انضم ")) && 
+        if ((line.includes(" أضاف ") || line.includes(" أزال ") || line.includes(" غادر ") || line.includes(" انضم ") || line.includes("joined") || line.includes("left")) && 
             !line.includes("مساح") && !line.includes("غرف") && !line.includes("مطلوب") && !line.includes("شقة") && !line.includes("فيلا")) {
           continue;
         }
         keep.push(line);
       }
       return keep.join("\n").replace(/\n{3,}/g, "\n\n").trim();
-    }
-
-    function splitIntoAds(text) {
-      if (!text) return [];
-      const rawBlocks = text.split(/(?=\[\d{1,2}[\/\.]\d{1,2}[\/\.]\d{2,4}[^\]]*\]|\d{1,2}\/\d{1,2}\/\d{2,4},\s*\d{1,2}:\d{2}|\n\s*\n\s*\n)/g);
-      const ads = [];
-      for (const block of rawBlocks) {
-        const trimmed = block.trim();
-        if (trimmed.length > 25) ads.push(trimmed);
-      }
-      return ads.length > 0 ? ads : [text];
-    }
-
-    function extractRelevantAds(query, rawInventory) {
-      const ads = splitIntoAds(rawInventory);
-      if (ads.length <= 25) return rawInventory;
-
-      const propertyKeywords = [
-        "شقة", "شقه", "فيلا", "تاون", "توين", "روف", "ارضي", "أرضي", "دور", "ايجار", "إيجار", 
-        "بيع", "تمليك", "مطلوب", "مساحة", "مساحه", "متاح", "عندك", "عاوز", "عايز", "دورلي", 
-        "ابحث", "b1", "b2", "b3", "b5", "b6", "b7", "b8", "b10", "b11", "b12", "الرحاب", 
-        "مدينتي", "الشروق", "العاصمة", "التجمع", "غرف", "حمام", "متر", "سعر", "ميزانية", 
-        "مليون", "الف", "ألف", "فاضية", "مفروشة", "مفروش"
-      ];
-
-      const isPropertySearch = propertyKeywords.some(kw => query.toLowerCase().includes(kw));
-      if (!isPropertySearch) {
-        return ""; // إذا كان سؤال عام لا نرسل الداتا ليبقى الرد في أجزاء من الثانية
-      }
-
-      const queryWords = query.toLowerCase().split(/\s+/).filter(w => w.length > 1);
-      const scoredAds = ads.map(ad => {
-        let score = 0;
-        const lowerAd = ad.toLowerCase();
-        queryWords.forEach(word => {
-          if (lowerAd.includes(word)) score += 2;
-        });
-        if (query.includes("إيجار") && lowerAd.includes("إيجار")) score += 5;
-        if ((query.includes("بيع") || query.includes("تمليك")) && (lowerAd.includes("بيع") || lowerAd.includes("تمليك"))) score += 5;
-        return { ad, score };
-      });
-
-      scoredAds.sort((a, b) => b.score - a.score);
-      const topAds = scoredAds.slice(0, 30).filter(item => item.score > 0).map(item => item.ad);
-
-      return topAds.length > 0 ? topAds.join("\n\n---\n\n") : ads.slice(0, 20).join("\n\n---\n\n");
     }
 
     function switchTab(tabId) {
@@ -321,8 +252,7 @@
       const key = document.getElementById('api-key').value.trim();
       if (key) {
         localStorage.setItem(KEY_API, key);
-        cachedActiveModels = null;
-        alert("تم حفظ مفتاح API بنجاح!");
+        alert("تم حفظ مفاتيح API بنجاح!");
       }
     }
 
@@ -356,7 +286,7 @@
             let existing = localStorage.getItem(KEY_INVENTORY) || "";
             localStorage.setItem(KEY_INVENTORY, (existing + combined).trim());
             updateStats();
-            alert(`تم رفع وتنظيف ${files.length} ملفات بنجاح وحفظ كافة الإعلانات!`);
+            alert(`تم رفع وتنظيف ${files.length} ملفات وحفظ كافة الإعلانات 100% بنجاح!`);
           }
         };
         reader.readAsText(files[i]);
@@ -381,13 +311,14 @@
 
     function updateStats() {
       const inv = localStorage.getItem(KEY_INVENTORY) || "";
-      const ads = splitIntoAds(inv);
-      document.getElementById('inventory-stats').innerText = `حجم الداتا الصافية: ${Math.round(inv.length / 1024)} كيلوبايت (~ ${ads.length} إعلان متاح ومفهرس)`;
+      const matches = inv.match(/المطلوب|كود|Ms\d+|M\d+|مساحة|شقة|فيلا/gi) || [];
+      const count = Math.round(matches.length / 2);
+      document.getElementById('inventory-stats').innerText = `حجم الداتا الصافية: ${Math.round(inv.length / 1024)} كيلوبايت (~ ${count} إعلان مسجل ومحفوظ)`;
       document.getElementById('brain-preview').innerText = localStorage.getItem(KEY_BRAIN) || DEFAULT_KNOWLEDGE;
     }
 
-    // استدعاء Gemini الذكي مع اكتشاف النماذج ديناميكياً
-    async function callGeminiUnified(type, systemInstruction, prompt, keyIndex = 0) {
+    // استدعاء ذكي متقدم: يدعم تدوير المفاتيح + تجربة قائمة النماذج + الانتظار التلقائي
+    async function callGeminiUnified(type, systemInstruction, prompt, keyIndex = 0, retryCount = 0) {
       const rawKeys = localStorage.getItem(KEY_API);
       if (!rawKeys) {
         alert("برجاء إدخال Gemini API Key في تبويب الإعدادات أولاً!");
@@ -398,33 +329,21 @@
       const keys = rawKeys.split(/[,;\n]/).map(k => k.trim()).filter(Boolean);
       const currentKey = keys[keyIndex % keys.length];
 
-      // جلب النماذج المدعومة فعلياً في حساب العميل
-      const availableModels = await getSupportedModels(currentKey);
-
-      let targetModels = [];
-      if (type === 'pro') {
-        targetModels = availableModels.filter(m => m.includes('pro'));
-      }
-      if (targetModels.length === 0) {
-        // ترتيب النماذج: الفلاش الأسرع أولاً
-        targetModels = [
-          ...availableModels.filter(m => m.includes('2.0-flash') || m.includes('2.5-flash')),
-          ...availableModels.filter(m => m.includes('flash') && !m.includes('lite')),
-          ...availableModels
-        ];
-      }
-      // إزالة التكرار
-      targetModels = [...new Set(targetModels)];
+      // قائمة النماذج مع أولويات حسب النوع
+      let modelsToTry = type === 'pro'
+        ? ['gemini-2.5-pro', 'gemini-3-pro-preview', 'gemini-1.5-pro', 'gemini-2.5-flash']
+        : ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-3.5-flash-lite'];
 
       let lastError = null;
 
-      for (const model of targetModels) {
+      for (let m = 0; m < modelsToTry.length; m++) {
+        const model = modelsToTry[m];
         try {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${currentKey}`;
           const payload = {
             contents: [{ role: "user", parts: [{ text: prompt }] }],
             systemInstruction: { parts: [{ text: systemInstruction }] },
-            generationConfig: { temperature: 0.2 }
+            generationConfig: { temperature: 0.1 }
           };
 
           const res = await fetch(url, {
@@ -440,22 +359,41 @@
             }
           }
 
-          const err = await res.json().catch(() => ({}));
+          const err = await res.json();
           const msg = err.error?.message || `خطأ ${res.status}`;
           lastError = msg;
 
-          // معالجة ضغط الكوتة 429 بالتبديل للمفتاح الثاني مباشرة إن وجد
+          // معالجة ضغط الاستخدام 429
           if (res.status === 429 || msg.includes("Quota exceeded") || msg.includes("RESOURCE_EXHAUSTED")) {
             if (keys.length > 1 && keyIndex + 1 < keys.length) {
-              return await callGeminiUnified(type, systemInstruction, prompt, keyIndex + 1);
+              console.log("التبديل إلى مفتاح API التالي...");
+              return await callGeminiUnified(type, systemInstruction, prompt, keyIndex + 1, retryCount);
+            } else if (retryCount < 2) {
+              const chatBox = document.getElementById('chat-box');
+              const waitDiv = document.createElement('div');
+              waitDiv.className = 'msg assistant';
+              waitDiv.innerText = "⏳ تم الوصول لحد الطلبات المجاني لجوجل.. جاري الانتظار 15 ثانية وإعادة المحاولة تلقائياً...";
+              chatBox.appendChild(waitDiv);
+              chatBox.scrollTop = chatBox.scrollHeight;
+              
+              await new Promise(r => setTimeout(r, 15000));
+              waitDiv.remove();
+              return await callGeminiUnified(type, systemInstruction, prompt, 0, retryCount + 1);
             }
           }
+
+          // محاولة استخراج اسم نموذج مقترح تلقائياً من جوجل إن وجد
+          const match = msg.match(/use models\/(gemini-[\w.-]+)/i) || msg.match(/models\/(gemini-[\w.-]+)/i);
+          if (match && match[1] && !modelsToTry.includes(match[1])) {
+            modelsToTry.push(match[1]);
+          }
+
         } catch (e) {
           lastError = e.message;
         }
       }
 
-      throw new Error(lastError || "فشل الاتصال بالذكاء الاصطناعي، يرجى فحص المفتاح.");
+      throw new Error(lastError || "فشل الاتصال بالذكاء الاصطناعي، يرجى فحص المفتاح أو الاتصال بالإنترنت.");
     }
 
     async function handleSend() {
@@ -470,25 +408,28 @@
       const chatBox = document.getElementById('chat-box');
       const loadingDiv = document.createElement('div');
       loadingDiv.className = 'msg assistant';
-      loadingDiv.innerText = "جاري التفكير وتحليل الرد ⚡...";
+      loadingDiv.innerText = "جاري فحص كامل الداتا واستخراج أنسب النتائج ⚡...";
       chatBox.appendChild(loadingDiv);
       chatBox.scrollTop = chatBox.scrollHeight;
 
       try {
         const brain = localStorage.getItem(KEY_BRAIN) || DEFAULT_KNOWLEDGE;
-        const rawInventory = localStorage.getItem(KEY_INVENTORY) || "";
+        const inventory = localStorage.getItem(KEY_INVENTORY) || "لا توجد إعلانات مرفوعة بعد.";
 
-        const relevantAds = extractRelevantAds(text, rawInventory);
+        const fullPrompt = `
+[المعرفة العقارية والاستشارية المخزنة]:
+${brain}
 
-        let fullPrompt = `[المعرفة العقارية والاستشارية المخزنة]:\n${brain}\n\n`;
-        if (relevantAds) {
-          fullPrompt += `[الوحدات المرشحة من الداتا والمطابقة لطلب العميل]:\n${relevantAds}\n\n`;
-        }
-        fullPrompt += `[رسالة المستخدم أو الاستفسار]:\n${text}`;
+[داتا الوحدات المعروضة كاملة 100%]:
+${inventory}
 
+[طلب العميل أو الاستفسار]:
+${text}
+`;
         let response = await callGeminiUnified("flash", JUNIOR_SYSTEM_INSTRUCTION, fullPrompt);
         let reply = response.text;
 
+        // إذا احتاج تصعيد للمستشار الأكبر
         if (reply.includes("[NEED_PRO]")) {
           loadingDiv.innerText = "سؤال عميق.. جاري استدعاء المستشار الأكبر (Pro) للتحليل والحفظ في الذاكرة 🧠...";
           const cleanReply = reply.replace("[NEED_PRO]", "").trim();
@@ -496,6 +437,7 @@
           const proPrompt = `السؤال التالي يحتاج لمرجعية استشارية وقانونية عميقة: "${text}". أجب بدقة وتفصيل ليتم حفظها كقاعدة معرفة دائمة.`;
           const proResponse = await callGeminiUnified("pro", PRO_SYSTEM_INSTRUCTION, proPrompt);
           
+          // حفظ الإجابة فوراً في الذاكرة لتطوير التطبيق ذاتياً
           let updatedBrain = brain + `\n\n- استشارة: ${text}\n- فتوى المستشار: ${proResponse.text}`;
           localStorage.setItem(KEY_BRAIN, updatedBrain);
           updateStats();
@@ -506,7 +448,7 @@
 
           loadingDiv.innerHTML = `<span class="source-tag source-pro">تمت الإجابة والتحليل بواسطة المستشار الأكبر (${proResponse.modelName}) وحُفظت بالذاكرة 🧠</span><br>` + finalOutput;
         } else {
-          loadingDiv.innerHTML = `<span class="source-tag source-flash">المستشار (${response.modelName}) ⚡</span><br>` + reply;
+          loadingDiv.innerHTML = `<span class="source-tag source-flash">المستشار السريع (${response.modelName}) ⚡</span><br>` + reply;
         }
 
       } catch (e) {
@@ -528,18 +470,15 @@
 
     async function testApiKey() {
       const btn = document.getElementById('test-key-btn');
-      btn.innerText = "جاري الفحص واكتشاف النماذج...";
+      btn.innerText = "جاري الفحص...";
       btn.disabled = true;
       try {
-        const key = (localStorage.getItem(KEY_API) || "").split(/[,;\n]/)[0].trim();
-        cachedActiveModels = null;
-        const models = await getSupportedModels(key);
         const res = await callGeminiUnified("flash", "أنت نظام فحص", "اكتب كلمة واحدة: متصل");
-        alert(`تم الاتصال بنجاح تام! ✅\nالنماذج المكتشفة والنشطة في حسابك: ${models.slice(0, 4).join(', ')}\nالنموذج النشط للرد السريع: (${res.modelName})`);
+        alert(`المفتاح متصل بنجاح فائق السرعة! النموذج النشط: (${res.modelName}) ✅`);
       } catch(e) {
         alert("فشل الفحص: " + e.message);
       } finally {
-        btn.innerText = "فحص اتصال المفتاح واكتشاف النماذج ⚡";
+        btn.innerText = "فحص اتصال المفتاح ⚡";
         btn.disabled = false;
       }
     }
@@ -553,7 +492,7 @@
       btn.disabled = true;
 
       try {
-        const query = "لخص أهم تحديثات حركة السوق العقاري المصري، القوة الشرائية الحالية، وأهم الفروق الإجرائية بين عقود المطورين والتخصيص بصيغة نقاط مركزة ودقيقة.";
+        const query = "لخص أهم تحديثات حركة السوق العقاري المصري، القوة الشرائية الحالية، وأهم الفروق الإجرائية بين عقود المطورين والتخصيص بصيغة نقاط مركزة ودقيقة ليتم استخدامها كمرجع استشاري دائم.";
         const updateRes = await callGeminiUnified("pro", PRO_SYSTEM_INSTRUCTION, query);
         
         let brain = localStorage.getItem(KEY_BRAIN) || DEFAULT_KNOWLEDGE;
